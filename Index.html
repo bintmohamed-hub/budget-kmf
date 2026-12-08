@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e293b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Budget KMF" />
+  <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIkJ1ZGdldCBQZXJzb25uZWwgS01GIiwgInNob3J0X25hbWUiOiAiQnVkZ2V0IEtNRiIsICJkZXNjcmlwdGlvbiI6ICJTdWl2aSBkdSBidWRnZXQgbWVuc3VlbCBcdTAwZTlxdWlsaWJyXHUwMGU5ICgxMTIgNTAwIEtNRiksIGRcdTAwZTlwZW5zZXMgcXVvdGlkaWVubmVzIGV0IGNvbnNvbGlkYXRpb24gQ1NWL0V4Y2VsLiIsICJzdGFydF91cmwiOiAiLi8iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI2Y4ZmFmYyIsICJ0aGVtZV9jb2xvciI6ICIjMWUyOTNiIiwgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0LXByaW1hcnkiLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQXhPVElnTVRreUlqNEtJQ0E4Y21WamRDQjNhV1IwYUQwaU1Ua3lJaUJvWldsbmFIUTlJakU1TWlJZ2NuZzlJalF3SWlCbWFXeHNQU0lqTVdVeU9UTmlJaTgrQ2lBZ1BISmxZM1FnZUQwaU1qZ2lJSGs5SWpNMElpQjNhV1IwYUQwaU1UTTJJaUJvWldsbmFIUTlJakV5TkNJZ2NuZzlJakl5SWlCbWFXeHNQU0lqTUdRNU1EUm1JaTgrQ2lBZ1BHTnBjbU5zWlNCamVEMGlPVFlpSUdONVBTSTVOaUlnY2owaU16WWlJR1pwYkd3OUlpTm1abVptWm1ZaUlHWnBiR3d0YjNCaFkybDBlVDBpTUM0eE5pSXZQZ29nSUR4MFpYaDBJSGc5SWprMklpQjVQU0l4TURnaUlHWnZiblF0Wm1GdGFXeDVQU0pCY21saGJDd2djMkZ1Y3kxelpYSnBaaUlnWm05dWRDMXphWHBsUFNJek5DSWdabTl1ZEMxM1pXbG5hSFE5SW1KdmJHUWlJR1pwYkd3OUlpTm1abVptWm1ZaUlIUmxlSFF0WVc1amFHOXlQU0p0YVdSa2JHVWlQa3ROUmp3dmRHVjRkRDRLUEM5emRtYysiLCAic2l6ZXMiOiAiMTkyeDE5MiA1MTJ4NTEyIiwgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIsICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSJ9XX0=" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj4KICA8cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjMWUyOTNiIi8+CiAgPHJlY3QgeD0iMjgiIHk9IjM0IiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjEyNCIgcng9IjIyIiBmaWxsPSIjMGQ5MDRmIi8+CiAgPGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iMzYiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xNiIvPgogIDx0ZXh0IHg9Ijk2IiB5PSIxMDgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPktNRjwvdGV4dD4KPC9zdmc+" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj4KICA8cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjMWUyOTNiIi8+CiAgPHJlY3QgeD0iMjgiIHk9IjM0IiB3aWR0aD0iMTM2IiBoZWlnaHQ9IjEyNCIgcng9IjIyIiBmaWxsPSIjMGQ5MDRmIi8+CiAgPGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iMzYiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xNiIvPgogIDx0ZXh0IHg9Ijk2IiB5PSIxMDgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPktNRjwvdGV4dD4KPC9zdmc+" />
+  <title>Budget Personnel KMF</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1e293b;
+      --accent: #0d904f;
+      --accent-soft: #dcfce7;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 18px 16px 22px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+    }
+    .header-top {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { margin: 2px 0 0; font-size: 0.82rem; color: #cbd5e1; }
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    select, input[type="number"], input[type="text"], input[type="date"] {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    header select {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-color: rgba(255,255,255,0.22);
+      font-weight: 600;
+    }
+    header select option { color: #0f172a; background: #fff; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); padding: 5px 9px; font-size: 0.78rem; }
+
+    main {
+      max-width: 960px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+      display: grid;
+      gap: 16px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.22rem; font-weight: 800; margin-top: 4px; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .text-ok { color: var(--accent); }
+    .text-warn { color: var(--warn); }
+    .text-danger { color: var(--danger); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .card-title { margin: 0 0 12px; font-size: 1.02rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 520px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .field-full { width: 100%; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+    .chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { background: #e2e8f0; }
+
+    .cat-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed #e2e8f0; }
+    .cat-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .cat-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; margin-bottom: 5px; gap: 8px; }
+    .cat-name { font-weight: 700; }
+    .cat-nums { font-size: 0.82rem; color: var(--muted); text-align: right; }
+    .progress-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-fill.warn { background: var(--warn); }
+    .progress-fill.over { background: var(--danger); }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-over { background: var(--danger-soft); color: var(--danger); }
+
+    .milestone-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+    .log-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      justify-content: space-between;
+    }
+    .log-list { display: grid; gap: 8px; max-height: 440px; overflow-y: auto; }
+    .log-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      background: #fff;
+    }
+    .log-main { min-width: 0; }
+    .log-cat { font-weight: 700; font-size: 0.88rem; }
+    .log-meta { font-size: 0.76rem; color: var(--muted); }
+    .log-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .log-amt { font-weight: 800; font-size: 0.92rem; }
+    .empty { text-align: center; color: var(--muted); padding: 24px 10px; font-size: 0.88rem; }
+    .install-banner {
+      background: var(--accent-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+    .install-banner.show { display: flex; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.25);
+      display: none;
+      z-index: 50;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>Budget Personnel KMF</h1>
+        <p class="subtitle">Suivi quotidien • Budget équilibré 112 500 KMF • Épargne 5 500 KMF</p>
+      </div>
+      <div class="controls-bar">
+        <select id="monthSelect" aria-label="Mois"></select>
+        <button type="button" class="btn btn-ghost" id="prefillFixedBtn" title="Ajouter Crédit 60 000, Éducation 18 000 et Épargne 5 500">+ Charges fixes</button>
+        <button type="button" class="btn btn-ghost" id="exportCsvBtn">Exporter CSV (Excel)</button>
+        <button type="button" class="btn btn-ghost" id="resetMonthBtn">Réinitialiser</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="installBanner" class="install-banner">
+      <span><strong>Application prête :</strong> Installez Budget Personnel KMF sur votre écran d'accueil.</span>
+      <button type="button" class="btn btn-primary" id="installAppBtn">Installer</button>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Revenu mensuel net</div>
+        <div class="kpi-val" id="kpiIncome">112 500 KMF</div>
+        <div class="kpi-sub">
+          <label for="incomeInput" style="display:inline;font-weight:500;color:#64748b;">Modifier :</label>
+          <input type="number" id="incomeInput" step="500" min="0" value="112500" style="width:110px;padding:3px 7px;font-size:0.8rem;margin-left:4px;" />
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Dépenses du mois</div>
+        <div class="kpi-val" id="kpiSpent">0 KMF</div>
+        <div class="kpi-sub" id="kpiBudgetTotal">sur 112 500 KMF alloués</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Reste disponible</div>
+        <div class="kpi-val text-ok" id="kpiRemaining">112 500 KMF</div>
+        <div class="kpi-sub" id="kpiBurnRate">0 % du budget utilisé</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Épargne mensuelle</div>
+        <div class="kpi-val text-ok" id="kpiSavings">5 500 KMF</div>
+        <div class="kpi-sub" id="kpiSavingsCum">Cumul : 5 500 KMF</div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <h2 class="card-title">Ajouter une dépense quotidienne</h2>
+        <form id="expenseForm">
+          <div class="form-row">
+            <div>
+              <label for="expDate">Date</label>
+              <input type="date" id="expDate" class="field-full" required />
+            </div>
+            <div>
+              <label for="expAmount">Montant (KMF)</label>
+              <input type="number" id="expAmount" class="field-full" min="50" step="50" placeholder="Ex. 1500" required />
+            </div>
+          </div>
+
+          <div class="chips" aria-label="Raccourcis montants">
+            <button type="button" class="chip" data-amt="500">+500 KMF</button>
+            <button type="button" class="chip" data-amt="1000">+1 000 KMF</button>
+            <button type="button" class="chip" data-amt="2500">+2 500 KMF</button>
+            <button type="button" class="chip" data-amt="5500">+5 500 KMF</button>
+            <button type="button" class="chip" data-amt="18000">+18 000 KMF</button>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="expCategory">Poste budgétaire</label>
+              <select id="expCategory" class="field-full"></select>
+            </div>
+            <div>
+              <label for="expNote">Note / Description</label>
+              <input type="text" id="expNote" class="field-full" placeholder="Ex. Riz, taxi, cahier..." />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;">
+            Enregistrer la dépense
+          </button>
+        </form>
+
+        <div class="milestone-box">
+          <strong>Objectifs Fonds d'urgence (base 101 500 KMF / mois essentiel)</strong>
+          <div id="milestoneStatus" style="margin-top:6px;"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">
+          <span>Progression par poste</span>
+          <span style="font-size:0.78rem;font-weight:500;color:#64748b;">Alerte à 80 %</span>
+        </h2>
+        <div id="categoryBars"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Journal des dépenses quotidiennes</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="copyJournalBtn" style="padding:5px 10px;font-size:0.78rem;">Copier pour Excel</button>
+          <span id="logCount" style="font-size:0.82rem;font-weight:600;color:#64748b;">0 opération</span>
+        </div>
+      </div>
+      <div class="log-controls">
+        <select id="filterCategory" aria-label="Filtrer par poste">
+          <option value="ALL">Tous les postes</option>
+        </select>
+        <input type="text" id="searchNote" placeholder="Rechercher une note..." style="flex:1;min-width:160px;" />
+      </div>
+      <div id="logList" class="log-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DEFAULT_CATEGORIES = [
+      { id: "credit", name: "Remboursement de crédit", budget: 60000 },
+      { id: "education", name: "Éducation", budget: 18000 },
+      { id: "alimentation", name: "Alimentation & Courses", budget: 12000 },
+      { id: "factures", name: "Factures & Charges", budget: 6000 },
+      { id: "transport", name: "Transport, Santé & Imprévus", budget: 5500 },
+      { id: "loisirs", name: "Plaisirs & Loisirs", budget: 5500 },
+      { id: "epargne", name: "Épargne de précaution", budget: 5500 }
+    ];
+
+    const MONTHS = [
+      "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06",
+      "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"
+    ];
+    const MONTH_LABELS = {
+      "2026-01": "Janvier 2026", "2026-02": "Février 2026", "2026-03": "Mars 2026",
+      "2026-04": "Avril 2026", "2026-05": "Mai 2026", "2026-06": "Juin 2026",
+      "2026-07": "Juillet 2026", "2026-08": "Août 2026", "2026-09": "Septembre 2026",
+      "2026-10": "Octobre 2026", "2026-11": "Novembre 2026", "2026-12": "Décembre 2026"
+    };
+
+    const STORAGE_KEY = "budget_personnel_kmf_v2";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function formatKMF(n) {
+      const num = Math.round(Number(n) || 0);
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " KMF";
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("budget_personnel_kmf_v1");
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const initialMonth = "2026-12";
+      const state = {
+        currentMonth: initialMonth,
+        income: 112500,
+        categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
+        entriesByMonth: {}
+      };
+      MONTHS.forEach(m => { state.entriesByMonth[m] = []; });
+      return state;
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    const monthSelect = document.getElementById("monthSelect");
+    const expCategory = document.getElementById("expCategory");
+    const filterCategory = document.getElementById("filterCategory");
+    const incomeInput = document.getElementById("incomeInput");
+    const expDate = document.getElementById("expDate");
+    const expAmount = document.getElementById("expAmount");
+    const expNote = document.getElementById("expNote");
+    const searchNote = document.getElementById("searchNote");
+
+    function initSelectors() {
+      monthSelect.innerHTML = MONTHS.map(m =>
+        `<option value="${m}" ${m === state.currentMonth ? "selected" : ""}>${MONTH_LABELS[m]}</option>`
+      ).join("");
+
+      expCategory.innerHTML = state.categories.map(c =>
+        `<option value="${c.id}">${c.name} (${formatKMF(c.budget)})</option>`
+      ).join("");
+
+      filterCategory.innerHTML = `<option value="ALL">Tous les postes</option>` +
+        state.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+
+      incomeInput.value = state.income;
+      const today = new Date().toISOString().slice(0, 10);
+      expDate.value = today.startsWith(state.currentMonth) ? today : `${state.currentMonth}-05`;
+    }
+
+    function getMonthEntries(m = state.currentMonth) {
+      if (!state.entriesByMonth[m]) state.entriesByMonth[m] = [];
+      return state.entriesByMonth[m];
+    }
+
+    function renderAll() {
+      saveState();
+      const entries = getMonthEntries();
+      const totalBudget = state.categories.reduce((acc, c) => acc + Number(c.budget || 0), 0);
+      const totalSpent = entries.reduce((acc, e) => acc + Number(e.amount || 0), 0);
+      const remaining = Number(state.income || 0) - totalSpent;
+      const burnPct = totalBudget > 0 ? Math.round((totalSpent / totalBudget) * 100) : 0;
+
+      const savingsCat = state.categories.find(c => c.id === "epargne");
+      const targetSavings = savingsCat ? Number(savingsCat.budget || 0) : 5500;
+      const actualSavingsMonth = entries
+        .filter(e => e.categoryId === "epargne")
+        .reduce((acc, e) => acc + Number(e.amount || 0), 0);
+
+      let cumulSavings = 0;
+      MONTHS.forEach(m => {
+        const mEntries = getMonthEntries(m);
+        cumulSavings += mEntries.filter(e => e.categoryId === "epargne").reduce((a, b) => a + Number(b.amount || 0), 0);
+      });
+
+      document.getElementById("kpiIncome").textContent = formatKMF(state.income);
+      document.getElementById("kpiSpent").textContent = formatKMF(totalSpent);
+      document.getElementById("kpiBudgetTotal").textContent = `sur ${formatKMF(totalBudget)} alloués`;
+
+      const remEl = document.getElementById("kpiRemaining");
+      remEl.textContent = formatKMF(remaining);
+      remEl.className = "kpi-val " + (remaining < 0 ? "text-danger" : remaining < 10000 ? "text-warn" : "text-ok");
+
+      document.getElementById("kpiBurnRate").textContent = `${burnPct} % du budget utilisé`;
+      document.getElementById("kpiSavings").textContent = formatKMF(actualSavingsMonth > 0 ? actualSavingsMonth : targetSavings);
+      document.getElementById("kpiSavingsCum").textContent = `Cumul annuel saisi : ${formatKMF(cumulSavings)}`;
+
+      const target1m = 101500;
+      const target2m = 203000;
+      const pct1 = Math.min(100, Math.round((cumulSavings / target1m) * 100));
+      const pct2 = Math.min(100, Math.round((cumulSavings / target2m) * 100));
+      document.getElementById("milestoneStatus").innerHTML = `
+        <div>• 1 mois essentiels (<strong>${formatKMF(target1m)}</strong>) : <strong>${pct1} %</strong> (${formatKMF(cumulSavings)})</div>
+        <div>• 2 mois essentiels (<strong>${formatKMF(target2m)}</strong>) : <strong>${pct2} %</strong></div>
+      `;
+
+      const barsContainer = document.getElementById("categoryBars");
+      barsContainer.innerHTML = state.categories.map(cat => {
+        const spent = entries
+          .filter(e => e.categoryId === cat.id)
+          .reduce((acc, e) => acc + Number(e.amount || 0), 0);
+        const cap = Number(cat.budget || 1);
+        const ratio = Math.round((spent / cap) * 100);
+        const barWidth = Math.min(100, ratio);
+        let fillClass = "";
+        let badge = "";
+        if (spent > cap) {
+          fillClass = "over";
+          badge = `<span class="badge badge-over">Dépassé</span>`;
+        } else if (ratio >= 80) {
+          fillClass = "warn";
+          badge = `<span class="badge badge-warn">${ratio} %</span>`;
+        }
+        return `
+          <div class="cat-item">
+            <div class="cat-top">
+              <span class="cat-name">${cat.name}${badge}</span>
+              <span class="cat-nums"><strong>${formatKMF(spent)}</strong> / ${formatKMF(cap)}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${fillClass}" style="width:${barWidth}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const catFilter = filterCategory.value;
+      const q = (searchNote.value || "").trim().toLowerCase();
+      const filtered = entries
+        .slice()
+        .sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.createdAt - a.createdAt)
+        .filter(e => {
+          if (catFilter !== "ALL" && e.categoryId !== catFilter) return false;
+          if (q && !(e.note || "").toLowerCase().includes(q) && !(e.categoryName || "").toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+      document.getElementById("logCount").textContent =
+        `${filtered.length} opération${filtered.length > 1 ? "s" : ""}`;
+
+      const logList = document.getElementById("logList");
+      if (filtered.length === 0) {
+        logList.innerHTML = `<div class="empty">Aucune dépense enregistrée pour ce filtre. Ajoutez une opération ci-contre.</div>`;
+      } else {
+        logList.innerHTML = filtered.map(e => `
+          <div class="log-entry">
+            <div class="log-main">
+              <div class="log-cat">${e.categoryName}</div>
+              <div class="log-meta">${e.date}${e.note ? " • " + e.note : ""}</div>
+            </div>
+            <div class="log-right">
+              <span class="log-amt">-${formatKMF(e.amount)}</span>
+              <button type="button" class="btn btn-danger" data-delete="${e.id}">Suppr.</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const amt = Number(btn.getAttribute("data-amt") || 0);
+        const cur = Number(expAmount.value || 0);
+        expAmount.value = cur + amt;
+      });
+    });
+
+    document.getElementById("expenseForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const amount = Number(expAmount.value || 0);
+      if (amount <= 0) return;
+      const catId = expCategory.value;
+      const catObj = state.categories.find(c => c.id === catId) || state.categories[0];
+      const entry = {
+        id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date: expDate.value || `${state.currentMonth}-05`,
+        amount,
+        categoryId: catObj.id,
+        categoryName: catObj.name,
+        note: expNote.value.trim(),
+        createdAt: Date.now()
+      };
+      getMonthEntries().push(entry);
+      expAmount.value = "";
+      expNote.value = "";
+      renderAll();
+      showToast("Dépense enregistrée");
+    });
+
+    document.getElementById("prefillFixedBtn").addEventListener("click", () => {
+      const entries = getMonthEntries();
+      const defaultDate = `${state.currentMonth}-05`;
+      const fixedSpecs = [
+        { id: "credit", name: "Remboursement de crédit", amount: 60000, note: "Mensualité crédit" },
+        { id: "education", name: "Éducation", amount: 18000, note: "Budget éducation mensuel" },
+        { id: "epargne", name: "Épargne de précaution", amount: 5500, note: "Épargne mensuelle arrondie" }
+      ];
+      let added = 0;
+      fixedSpecs.forEach(spec => {
+        const exists = entries.some(e => e.categoryId === spec.id && Number(e.amount) === spec.amount);
+        if (!exists) {
+          entries.push({
+            id: "tx_fix_" + spec.id + "_" + Date.now(),
+            date: defaultDate,
+            amount: spec.amount,
+            categoryId: spec.id,
+            categoryName: spec.name,
+            note: spec.note,
+            createdAt: Date.now()
+          });
+          added++;
+        }
+      });
+      renderAll();
+      showToast(added > 0 ? `${added} engagement(s) fixe(s) ajouté(s)` : "Charges fixes déjà présentes ce mois-ci");
+    });
+
+    document.getElementById("logList").addEventListener("click", e => {
+      const delId = e.target.getAttribute("data-delete");
+      if (!delId) return;
+      state.entriesByMonth[state.currentMonth] = getMonthEntries().filter(item => item.id !== delId);
+      renderAll();
+    });
+
+    monthSelect.addEventListener("change", () => {
+      state.currentMonth = monthSelect.value;
+      const today = new Date().toISOString().slice(0, 10);
+      expDate.value = today.startsWith(state.currentMonth) ? today : `${state.currentMonth}-05`;
+      renderAll();
+    });
+
+    incomeInput.addEventListener("change", () => {
+      state.income = Math.max(0, Number(incomeInput.value || 0));
+      renderAll();
+    });
+
+    filterCategory.addEventListener("change", renderAll);
+    searchNote.addEventListener("input", renderAll);
+
+    document.getElementById("resetMonthBtn").addEventListener("click", () => {
+      if (confirm(`Effacer toutes les dépenses saisies pour ${MONTH_LABELS[state.currentMonth]} ?`)) {
+        state.entriesByMonth[state.currentMonth] = [];
+        renderAll();
+      }
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const entries = getMonthEntries();
+      const rows = [["Date", "Poste budgétaire", "Note / Libellé", "Montant (KMF)"]];
+      entries.forEach(item => {
+        rows.push([
+          item.date,
+          `"${(item.categoryName || "").replace(/"/g, '""')}"`,
+          `"${(item.note || "").replace(/"/g, '""')}"`,
+          item.amount
+        ]);
+      });
+      const csv = "﻿" + rows.map(r => r.join(";")).join("
+");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `journal_budget_${state.currentMonth}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Export CSV (Excel) téléchargé");
+    });
+
+    document.getElementById("copyJournalBtn").addEventListener("click", async () => {
+      const entries = getMonthEntries();
+      const lines = entries.map(item =>
+        `${item.date}	${item.categoryName}	${item.note || ""}	${item.amount}`
+      );
+      const text = lines.join("
+");
+      if (!text) {
+        showToast("Aucune ligne à copier");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Lignes copiées pour coller dans Excel");
+      } catch (err) {
+        showToast("Copie impossible sur ce navigateur");
+      }
+    });
+
+    let deferredPrompt = null;
+    const installBanner = document.getElementById("installBanner");
+    const installAppBtn = document.getElementById("installAppBtn");
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBanner.classList.add("show");
+    });
+    installAppBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBanner.classList.remove("show");
+    });
+
+    initSelectors();
+    renderAll();
+  </script>
+</body>
+</html>
